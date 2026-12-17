@@ -7,6 +7,7 @@ const SWITCHING_CLASS = "switching";
 const COPIED_CLASS = "copied";
 const DISABLED_CLASS = "disabled";
 const PAUSED_CLASS = "paused";
+const MODAL_OPEN_CLASS = "modal-open";
 const CUSTOM_CURSOR_CLASS = "custom-cursor-enabled";
 const CURSOR_VISIBLE_CLASS = "visible";
 const CURSOR_HOVER_CLASS = "hover";
@@ -15,6 +16,8 @@ const CURSOR_CLICK_CLASS = "clicking";
 const ESCAPE_KEY = "Escape";
 const ARROW_LEFT_KEY = "ArrowLeft";
 const ARROW_RIGHT_KEY = "ArrowRight";
+const ENTER_KEY = "Enter";
+const SPACE_KEY = " ";
 const CV_PATH_EN = "Images/Dorian%20Wolny%20CV%20eng.pdf";
 const CV_PATH_PL = "Images/Dorian%20Wolny%20CV.pdf";
 
@@ -52,12 +55,13 @@ const DOUBLE_FACTOR = 2;
 
 const CURSOR_LERP_FACTOR = 0.18;
 const OFFSCREEN_COORD = -100;
-const INTERACTIVE_SELECTOR = "a, button, label, input, .thumb-btn, .video-lightbox-btn, .cert-card";
+const INTERACTIVE_SELECTOR = "a, button, label, input, .thumb-btn, .video-lightbox-btn, .cert-card, .game-role[data-game-modal], .role-modal-close";
 const ZOOM_SELECTOR = "[data-lightbox], .cert-card";
 const GAME_CARD_SELECTOR = "#games .game-card";
 const CERT_CARD_SELECTOR = "#certifications .cert-card";
 const CERT_TAB_SELECTOR = ".cert-tab-btn";
 const VIDEO_EXPAND_SELECTOR = ".video-lightbox-btn";
+const ROLE_MODAL_TRIGGER_SELECTOR = ".game-role[data-game-modal]";
 
 const PARTICLE_COUNT = 38;
 const PARTICLE_MIN_RADIUS = 1.1;
@@ -108,28 +112,41 @@ const TRANSLATIONS = {
     "skills.heading": "How I build games<span class=\"accent-dot\">.</span>",
     "skills.toolsHeading": "Engine & Software",
     "skills.skillsHeading": "Core Competencies",
-    "skills.gameplay": "Gameplay & Combat Systems",
-    "skills.solid": "SOLID Principles & Clean Architecture",
-    "skills.so": "ScriptableObjects & Data-Driven Design",
-    "skills.ai": "AI & Autonomous Unit Behaviors",
-    "skills.balance": "Game Balance & Numerical Systems",
-    "skills.ui": "Dialogue, Event & UI Frameworks",
+    "skills.gameplay": "Gameplay Systems & State Machines",
+    "skills.solid": "SOLID Principles & Design Patterns",
+    "skills.so": "ScriptableObjects & Data-Driven Architecture",
+    "skills.ai": "Swarm AI & Autonomous Behaviors",
+    "skills.balance": "Numerical Systems & Game Balance",
+    "skills.ui": "Event Channels, Dialogue & UI Architecture",
     "games.index": "04 / FEATURED WORK",
     "games.heading": "Games I've built<span class=\"accent-dot\">.</span>",
+    "games.subtitle": "Unity &amp; C# gameplay systems built around <strong>Data-Driven Development</strong>\u2014decoupling configuration data (<strong>ScriptableObjects</strong>, modular profiles, event channels) from runtime logic for scalable architecture and rapid balancing.",
+    "games.roleClickHint": "Click for technical breakdown \u2192",
+    "roleModal.badge": "UNITY C# // DATA-DRIVEN ARCHITECTURE",
+    "roleModal.responsibilitiesHeading": "What I Built & Responsibilities",
+    "roleModal.dataDrivenHeading": "Data-Driven & ScriptableObjects Architecture",
     "games.playItch": "Play on Itch.io \u2197",
     "games.watchTrailer": "Watch Trailer \u2197",
     "games.githubCode": "GitHub Code \u2197",
     "games.rustcrave.desc": "A dark, steampunk side-scrolling roguelite with RTS elements that brutally flips the classic perspective\u2014you are the invader, not the savior. As the Empty Conductor, you command a swarm of mechanized insects invading the dying planet Aion to rip out its Power Core.",
     "games.rustcrave.role": "<strong>My Role:</strong> Programmed swarm control mechanics, autonomous unit behaviors, and the core interaction system.",
+    "games.rustcrave.modalResponsibilities": "<ul><li><strong>Swarm Control &amp; Command Pipeline:</strong> Engineered real-time group command mechanics allowing the Empty Conductor to rally, direct, split, and assign priority targets to dozens of mechanized insects simultaneously without breaking combat flow.</li><li><strong>Autonomous Unit AI &amp; Steering:</strong> Built modular state machines combined with local avoidance, cohesion, and flanking behaviors so individual units dynamically traverse side-scrolling terrain, surround targets, and react to threats independently.</li><li><strong>Core Interaction &amp; Objective System:</strong> Implemented an interface-driven interaction framework handling destructible environmental obstacles, resource extraction nodes, and multi-unit Power Core harvesting.</li><li><strong>Cross-Discipline Team Integration:</strong> Collaborated inside a 10-person team (1st place winners at Cyberiada), exposing clean Inspector hooks and visual gizmos for game designers and QA testers.</li></ul>",
+    "games.rustcrave.modalDataDriven": "<p>Unit archetypes, movement speeds, steering weights (separation, alignment, cohesion), attack ranges, and interaction requirements were decoupled into <strong>ScriptableObject</strong> profiles. Game designers could create new insect classes and fine-tune swarm responsiveness and feel directly in the Unity Inspector without modifying C# runtime code.</p>",
     "games.shellraiser.tagStrategy": "Strategy",
     "games.shellraiser.desc": "Join the battle between Shellraiser, a young necromancer snail, and Crab King Clawford V, ruler of all beaches. Command your army of snails to destroy the Crab King's mighty Sandcastle and settle an old score.",
     "games.shellraiser.role": "<strong>My Role:</strong> Sole programmer on the project\u2014built the entire codebase from scratch, including the combat system and unit management.",
+    "games.shellraiser.modalResponsibilities": "<ul><li><strong>End-to-End Solo Codebase:</strong> Designed and programmed 100% of the game's systems from scratch in C#, enforcing <strong>SOLID</strong> principles and clean separation between simulation logic, UI, and audio/visual feedback.</li><li><strong>RTS Unit Management &amp; Necromancy Loop:</strong> Implemented squad spawning, unit selection, formation movement, target acquisition, and necromantic summoning mechanics tied to battlefield resources.</li><li><strong>Combat &amp; Sandcastle Siege Systems:</strong> Built melee and ranged combat resolution, projectile handling, damage calculation, wave escalation, and structural destruction states for Crab King Clawford V's Sandcastle.</li><li><strong>Game Loop, Camera &amp; UI:</strong> Created the tactical camera controller, resource counters, unit recruitment HUD, and win/loss state management.</li></ul>",
+    "games.shellraiser.modalDataDriven": "<p>Every snail and crab unit archetype was driven by modular <strong>ScriptableObject</strong> data containers defining health pools, movement speeds, attack cooldowns, damage values, and summoning costs. Wave compositions and difficulty scaling were also data-configured, making numerical balancing fast and safe.</p>",
     "games.noshit.tagComedy": "Comedy / Minigames",
     "games.noshit.desc": "Created by 3 Pieczarki's and inspired by Stanis\u0142aw Lem's <em>The Cyberiad</em>. Systematically repair a chaotic bathroom while waiting for the plumber\u2014where fixing one malfunction inevitably triggers a chain reaction that breaks something else.",
     "games.noshit.role": "<strong>My Role:</strong> Designed and programmed one of the core interactive repair minigames.",
+    "games.noshit.modalResponsibilities": "<ul><li><strong>Tactile Interactive Repair Minigame:</strong> Designed and programmed a dedicated physics- and input-driven repair station from initial concept to final polish, focusing on responsive player feedback and comedic timing.</li><li><strong>Multi-Step Failure &amp; Chain-Reaction Logic:</strong> Implemented progressive malfunction states, tool/input validation, and event hooks that notify the global bathroom manager when a repair triggers a secondary breakdown elsewhere.</li><li><strong>Game Feel &amp; Audio-Visual Polish:</strong> Integrated particle bursts, camera/object shake cues, and state-synced sound triggers to heighten the slapstick chaos inspired by Stanis\u0142aw Lem's <em>The Cyberiad</em>.</li></ul>",
+    "games.noshit.modalDataDriven": "<p>Minigame timers, tolerance thresholds, malfunction severity stages, and chain-reaction event links were isolated into configurable data assets, decoupling the minigame's internal rules from the overarching bathroom chaos director.</p>",
     "games.dziady.tagDev": "In Development",
     "games.dziady.desc": "A 2D deckbuilding roguelite inspired by Slavic folklore and the <em>Dziady</em> ritual. Playing as the Gu\u015blarz, you summon spirits like a young girl seeking the bitterness she never experienced in life, traversing a map of Slavic demons, witches, healers, and narrative encounters before confronting an overprotective mother boss.",
     "games.dziady.role": "<strong>My Role:</strong> Architected the card and deck system, dialogue and event framework, combat encounters (standard, elite, and boss), and in-game battle UI.",
+    "games.dziady.modalResponsibilities": "<ul><li><strong>Modular Card &amp; Deck Engine:</strong> Built the full deck lifecycle (draw pile, hand, discard, exhaust), card play cost/target validation, status effect stacking, and composable card action pipelines.</li><li><strong>Dialogue &amp; Branching Narrative Framework:</strong> Engineered a node-based dialogue and map event system supporting conditional choices, spirit-specific interactions, healer/witch shrines, and persistent run state modifiers.</li><li><strong>Combat Encounters &amp; Boss AI:</strong> Programmed turn-based combat orchestration across standard, elite, and multi-phase boss encounters (such as the overprotective mother), including enemy intent telegraphing and AI action selection.</li><li><strong>In-Game Battle UI &amp; Feedback:</strong> Built interactive card hand layouts, hover/targeting previews, intent indicators, health/status bars, and smooth tweened animations.</li></ul>",
+    "games.dziady.modalDataDriven": "<p>Built as a flagship <strong>Data-Driven</strong> architecture: every card, composable card effect, spirit summon, enemy AI pattern, encounter table, and dialogue branch is authored as a standalone <strong>ScriptableObject</strong> asset connected via decoupled event channels\u2014allowing rapid content creation and deep roguelite balance iteration without touching core C# systems.</p>",
     "certs.index": "05 / CERTIFICATIONS",
     "certs.heading": "Awards & milestones<span class=\"accent-dot\">.</span>",
     "certs.tabIndividual": "Individual",
@@ -185,28 +202,41 @@ const TRANSLATIONS = {
     "skills.heading": "Jak tworz\u0119 gry<span class=\"accent-dot\">.</span>",
     "skills.toolsHeading": "Silnik i oprogramowanie",
     "skills.skillsHeading": "Kluczowe kompetencje",
-    "skills.gameplay": "Systemy rozgrywki i walki",
-    "skills.solid": "Zasady SOLID i czysta architektura",
-    "skills.so": "ScriptableObjects i projektowanie oparte na danych",
-    "skills.ai": "SI i autonomiczne zachowania jednostek",
-    "skills.balance": "Balans gry i systemy liczbowe",
-    "skills.ui": "Systemy dialog\u00f3w, zdarze\u0144 i interfejsu UI",
+    "skills.gameplay": "Systemy rozgrywki i maszyny stan\u00f3w",
+    "skills.solid": "Zasady SOLID i wzorce projektowe",
+    "skills.so": "ScriptableObjects i architektura Data-Driven",
+    "skills.ai": "SI roju i zachowania autonomiczne",
+    "skills.balance": "Systemy liczbowe i balans rozgrywki",
+    "skills.ui": "Kana\u0142y zdarze\u0144, dialogi i architektura UI",
     "games.index": "04 / WYBRANE PROJEKTY",
     "games.heading": "Gry, kt\u00f3re stworzy\u0142em<span class=\"accent-dot\">.</span>",
+    "games.subtitle": "Systemy rozgrywki w Unity i C# oparte na <strong>Data-Driven Development</strong> \u2014 oddzielenie danych konfiguracyjnych (<strong>ScriptableObjects</strong>, modularne profile, kana\u0142y zdarze\u0144) od logiki wykonawczej dla skalowalnej architektury i szybkiego balansowania.",
+    "games.roleClickHint": "Kliknij, aby zobaczy\u0107 szczeg\u00f3\u0142y techniczne \u2192",
+    "roleModal.badge": "UNITY C# // ARCHITEKTURA DATA-DRIVEN",
+    "roleModal.responsibilitiesHeading": "Co zaprogramowa\u0142em i zakres prac",
+    "roleModal.dataDrivenHeading": "Architektura Data-Driven i ScriptableObjects",
     "games.playItch": "Zagraj na Itch.io \u2197",
     "games.watchTrailer": "Zobacz zwiastun \u2197",
     "games.githubCode": "Kod na GitHubie \u2197",
     "games.rustcrave.desc": "Mroczny, steampunkowy roguelite typu side-scroller z elementami RTS, kt\u00f3ry odwraca klasyczn\u0105 perspektyw\u0119 \u2014 to Ty jeste\u015b naje\u017ad\u017ac\u0105, a nie wybawc\u0105. Jako Pusty Dyrygent dowodzisz rojem zmechanizowanych insekt\u00f3w naje\u017cd\u017caj\u0105cych umieraj\u0105c\u0105 planet\u0119 Aion, aby wyrwa\u0107 jej Rdze\u0144 Mocy.",
     "games.rustcrave.role": "<strong>Moja rola:</strong> Zaprogramowanie mechaniki kontroli roju, autonomicznych zachowa\u0144 jednostek oraz g\u0142\u00f3wnego systemu interakcji.",
+    "games.rustcrave.modalResponsibilities": "<ul><li><strong>System kontroli roju i wydawania rozkaz\u00f3w:</strong> Zaprogramowa\u0142em mechanik\u0119 dowodzenia grup\u0105 zmechanizowanych insekt\u00f3w w czasie rzeczywistym \u2014 zwo\u0142ywanie roju, kierowanie nim, podzia\u0142 cel\u00f3w i priorytetyzacja zada\u0144 bez przerywania dynamiki rozgrywki.</li><li><strong>Autonomiczne SI jednostek i zachowania steruj\u0105ce:</strong> Wdro\u017cy\u0142em modularne maszyny stan\u00f3w (State Machines) po\u0142\u0105czone z unikaniem kolizji, sp\u00f3jno\u015bci\u0105 grupy i oskrzydlaniem wrog\u00f3w, dzi\u0119ki czemu pojedyncze jednostki samodzielnie pokonuj\u0105 teren i reaguj\u0105 na zagro\u017cenia.</li><li><strong>G\u0142\u00f3wny system interakcji i cel\u00f3w misji:</strong> Stworzy\u0142em oparty na interfejsach framework interakcji ze \u015bwiatem gry, obs\u0142uguj\u0105cy niszczenie przeszk\u00f3d, wydobywanie zasob\u00f3w oraz zespo\u0142owe przejmowanie Rdzenia Mocy.</li><li><strong>Wsp\u00f3\u0142praca w 10-osobowym zespole:</strong> Pracowa\u0142em w zespole nagrodzonym 1. miejscem na mistrzostwach Cyberiada, udost\u0119pniaj\u0105c projektantom czyteln\u0105 konfiguracj\u0119 w Inspektorze oraz wizualne Gizmos do test\u00f3w.</li></ul>",
+    "games.rustcrave.modalDataDriven": "<p>Archetypy jednostek, pr\u0119dko\u015bci ruchu, wagi zachowa\u0144 stadnych (separacja, wyr\u00f3wnanie, sp\u00f3jno\u015b\u0107), zasi\u0119gi ataku oraz wymagania interakcji zosta\u0142y odseparowane do zasob\u00f3w <strong>ScriptableObjects</strong>. Projektanci mogli tworzy\u0107 nowe warianty insekt\u00f3w i dostraja\u0107 responsywno\u015b\u0107 roju bezpo\u015brednio w Inspektorze Unity bez ingerencji w kod C#.</p>",
     "games.shellraiser.tagStrategy": "Strategia",
     "games.shellraiser.desc": "Do\u0142\u0105cz do bitwy pomi\u0119dzy Shellraiserem, m\u0142odym \u015blimakiem-nekromant\u0105, a Kr\u00f3lem Krab\u00f3w Clawfordem V, w\u0142adc\u0105 wszystkich pla\u017c. Poprowad\u017a swoj\u0105 armi\u0119 \u015blimak\u00f3w, aby zniszczy\u0107 pot\u0119\u017cny Zamek z Piasku Kr\u00f3la Krab\u00f3w i wyr\u00f3wna\u0107 dawne rachunki.",
     "games.shellraiser.role": "<strong>Moja rola:</strong> Jedyny programista w projekcie \u2014 zbudowa\u0142em ca\u0142\u0105 baz\u0119 kodu od zera, w tym system walki i zarz\u0105dzania jednostkami.",
+    "games.shellraiser.modalResponsibilities": "<ul><li><strong>Pe\u0142na architektura kodu jako jedyny programista:</strong> Zaprojektowa\u0142em i napisa\u0142em 100% system\u00f3w gry od podstaw w C#, stosuj\u0105c zasady <strong>SOLID</strong> oraz czysty podzia\u0142 mi\u0119dzy logik\u0105 symulacji, interfejsem UI a warstw\u0105 audiowizualn\u0105.</li><li><strong>Zarz\u0105dzanie oddzia\u0142ami i p\u0119tla nekromancji:</strong> Zaimplementowa\u0142em rekrutacj\u0119 i przywo\u0142ywanie jednostek, selekcj\u0119 oddzia\u0142\u00f3w, ruch w formacjach, wyszukiwanie cel\u00f3w oraz mechanik\u0119 wskrzeszania powi\u0105zan\u0105 z zasobami na polu bitwy.</li><li><strong>System walki i obl\u0119\u017cenia Zamku z Piasku:</strong> Zbudowa\u0142em walk\u0119 w zwarciu i na dystans, obs\u0142ug\u0119 pocisk\u00f3w, kalkulacj\u0119 obra\u017ce\u0144, eskalacj\u0119 fal przeciwnik\u00f3w oraz stany zniszczenia twierdzy Kr\u00f3la Krab\u00f3w Clawforda V.</li><li><strong>P\u0119tla rozgrywki, kamera i HUD:</strong> Stworzy\u0142em taktyczny kontroler kamery, liczniki zasob\u00f3w, panel przywo\u0142ywania jednostek oraz obs\u0142ug\u0119 warunk\u00f3w zwyci\u0119stwa i pora\u017cki.</li></ul>",
+    "games.shellraiser.modalDataDriven": "<p>Ka\u017cdy archetyp \u015blimaka i kraba zosta\u0142 oparty na modularnych kontenerach danych <strong>ScriptableObjects</strong> okre\u015blaj\u0105cych pul\u0119 zdrowia, pr\u0119dko\u015b\u0107 ruchu, czas odnowienia ataku, obra\u017cenia oraz koszt przywo\u0142ania. Sk\u0142ad fal i skalowanie poziomu trudno\u015bci r\u00f3wnie\u017c zapisano w danych, co u\u0142atwi\u0142o szybki balans rozgrywki.</p>",
     "games.noshit.tagComedy": "Komedia / Minigry",
     "games.noshit.desc": "Gra stworzona przez zesp\u00f3\u0142 3 Pieczarki's, inspirowana <em>Cyberiad\u0105</em> Stanis\u0142awa Lema. Systematycznie naprawiaj chaotyczn\u0105 \u0142azienk\u0119 w oczekiwaniu na hydraulika \u2014 gdzie usuni\u0119cie jednej usterki nieuchronnie wywo\u0142uje reakcj\u0119 \u0142a\u0144cuchow\u0105 psuj\u0105c\u0105 kolejny element.",
     "games.noshit.role": "<strong>Moja rola:</strong> Zaprojektowanie i zaprogramowanie jednej z g\u0142\u00f3wnych interaktywnych minigier naprawczych.",
+    "games.noshit.modalResponsibilities": "<ul><li><strong>Interaktywna minigra naprawcza od podstaw:</strong> Zaprojektowa\u0142em i zaprogramowa\u0142em dedykowane stanowisko naprawcze oparte na fizyce i precyzyjnym sterowaniu \u2014 od wst\u0119pnego prototypu po finalny szlif i komediowy timing.</li><li><strong>Wieloetapowe stany awarii i reakcje \u0142a\u0144cuchowe:</strong> Zaimplementowa\u0142em progresywne stany uszkodze\u0144, walidacj\u0119 u\u017cycia narz\u0119dzi oraz system zdarze\u0144 informuj\u0105cy g\u0142\u00f3wny kontroler \u0142azienki o wywo\u0142aniu kolejnej usterki w innym miejscu.</li><li><strong>Game Feel i dopracowanie audiowizualne:</strong> Zintegrowa\u0142em efekty cz\u0105steczkowe, drgania obiekt\u00f3w i zsynchronizowane d\u017awi\u0119ki, wzmacniaj\u0105c slapstickowy chaos inspirowany <em>Cyberiad\u0105</em> Stanis\u0142awa Lema.</li></ul>",
+    "games.noshit.modalDataDriven": "<p>Czasy trwania minigry, progi tolerancji b\u0142\u0119d\u00f3w, etapy psucia si\u0119 urz\u0105dzenia oraz powi\u0105zania reakcji \u0142a\u0144cuchowych wydzielono do zasob\u00f3w konfiguracyjnych, oddzielaj\u0105c wewn\u0119trzne regu\u0142y minigry od g\u0142\u00f3wnego mened\u017cera chaosu w \u0142azience.</p>",
     "games.dziady.tagDev": "W trakcie produkcji",
     "games.dziady.desc": "Dwuwymiarowy roguelite typu deckbuilder inspirowany s\u0142owia\u0144skim folklorem oraz obrz\u0119dem <em>Dziad\u00f3w</em>. Wcielaj\u0105c si\u0119 w Gu\u015blarza, przywo\u0142ujesz duchy \u2014 takie jak dziewczyna pragn\u0105ca zazna\u0107 goryczy, kt\u00f3rej nie do\u015bwiadczy\u0142a za \u017cycia \u2014 przemierzaj\u0105c map\u0119 pe\u0142n\u0105 s\u0142owia\u0144skich demon\u00f3w, wied\u017am, szeptuch i wydarze\u0144 fabularnych przed starciem z nadopieku\u0144cz\u0105 matk\u0105 jako bossem.",
     "games.dziady.role": "<strong>Moja rola:</strong> Zaprojektowanie architektury systemu kart i talii, frameworku dialog\u00f3w i zdarze\u0144, star\u0107 bojowych (zwyk\u0142ych, elitarnych oraz z bossem) oraz interfejsu walki.",
+    "games.dziady.modalResponsibilities": "<ul><li><strong>Modularny silnik kart i talii:</strong> Zbudowa\u0142em pe\u0142ny cykl obiegu kart (talia dobierania, r\u0119ka, stos odrzuconych, karty wyczerpane), walidacj\u0119 kosztu i celu zagrania, nak\u0142adanie status\u00f3w oraz \u0142\u0105czone akcje kart.</li><li><strong>Framework dialog\u00f3w i rozga\u0142\u0119zionych wydarze\u0144:</strong> Stworzy\u0142em w\u0119z\u0142owy system dialog\u00f3w i wydarze\u0144 na mapie obs\u0142uguj\u0105cy wybory warunkowe, unikalne interakcje przywo\u0142ywanych duch\u00f3w, spotkania z szeptuchami i wied\u017amami oraz modyfikatory przebiegu podej\u015bcia.</li><li><strong>System star\u0107 bojowych i SI boss\u00f3w:</strong> Zaprogramowa\u0142em turowy przebieg walki dla star\u0107 zwyk\u0142ych, elitarnych oraz wielofazowych walk z bossami (takimi jak nadopieku\u0144cza matka), wraz z zapowiadaniem intencji wrog\u00f3w i doborem akcji SI.</li><li><strong>Interfejs walki UI i animacje:</strong> Zbudowa\u0142em uk\u0142ad kart na r\u0119ce, podgl\u0105d celowania, wska\u017aniki intencji, paski zdrowia i status\u00f3w oraz p\u0142ynne animacje przej\u015b\u0107.</li></ul>",
+    "games.dziady.modalDataDriven": "<p>Flagowa architektura <strong>Data-Driven</strong> w moim portfolio: ka\u017cda karta, pojedynczy efekt karty, przywo\u0142ywany duch, schemat zachowania przeciwnika, pula star\u0107 oraz w\u0119ze\u0142 dialogowy s\u0105 tworzone jako niezale\u017cne zasoby <strong>ScriptableObjects</strong> po\u0142\u0105czone kana\u0142ami zdarze\u0144 \u2014 umo\u017cliwia to b\u0142yskawiczne dodawanie zawarto\u015bci i iterowanie balansu roguelite bez zmian w g\u0142\u00f3wnym kodzie C#.</p>",
     "certs.index": "05 / CERTYFIKATY",
     "certs.heading": "Osi\u0105gni\u0119cia i wyr\u00f3\u017cnienia<span class=\"accent-dot\">.</span>",
     "certs.tabIndividual": "Imienny",
@@ -234,6 +264,7 @@ const TRANSLATIONS = {
 };
 
 let currentLanguage = DEFAULT_LANG;
+let activeRoleModalGameId = "";
 
 function prefersReducedMotion() {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -301,6 +332,40 @@ function updateLanguageSwitcherButtons(buttons) {
   });
 }
 
+function populateRoleModalContent(gameId) {
+  const trigger = document.querySelector(`${ROLE_MODAL_TRIGGER_SELECTOR}[data-game-modal="${gameId}"]`);
+  const card = trigger ? trigger.closest(GAME_CARD_SELECTOR) : null;
+  const titleEl = document.getElementById("roleModalTitle");
+  const tagsEl = document.getElementById("roleModalTags");
+  const respEl = document.getElementById("roleModalResponsibilities");
+  const dataEl = document.getElementById("roleModalDataDriven");
+
+  if (!card || !titleEl || !tagsEl || !respEl || !dataEl) {
+    return;
+  }
+
+  const cardHeading = card.querySelector("h3");
+  titleEl.textContent = cardHeading ? cardHeading.textContent.trim() : "";
+
+  const tagSpans = Array.from(card.querySelectorAll(".game-tags span"));
+  tagsEl.innerHTML = tagSpans.map((span) => `<span>${span.textContent.trim()}</span>`).join("");
+
+  respEl.innerHTML = getTranslatedText(`games.${gameId}.modalResponsibilities`);
+  dataEl.innerHTML = getTranslatedText(`games.${gameId}.modalDataDriven`);
+}
+
+function syncRoleTriggerHints() {
+  const hintText = getTranslatedText("games.roleClickHint");
+  document.querySelectorAll(ROLE_MODAL_TRIGGER_SELECTOR).forEach((trigger) => {
+    trigger.setAttribute("data-role-hint", hintText);
+  });
+
+  const modal = document.getElementById("roleModal");
+  if (modal && modal.classList.contains(ACTIVE_CLASS) && activeRoleModalGameId) {
+    populateRoleModalContent(activeRoleModalGameId);
+  }
+}
+
 function syncDynamicTranslatedElements() {
   const toggleInput = document.getElementById("inspectorActiveToggle");
   const statusText = document.getElementById("inspectorStatusText");
@@ -320,6 +385,8 @@ function syncDynamicTranslatedElements() {
   if (heroCvLink) {
     heroCvLink.href = currentLanguage === DEFAULT_LANG ? CV_PATH_EN : CV_PATH_PL;
   }
+
+  syncRoleTriggerHints();
 }
 
 function setLanguage(lang, langButtons) {
@@ -490,6 +557,10 @@ function initScrollReveal() {
 }
 
 function handleTiltMove(event, element, maxTiltDeg) {
+  if (document.body.classList.contains(MODAL_OPEN_CLASS)) {
+    return;
+  }
+
   if (element.classList.contains(VIDEO_ACTIVE_CLASS)) {
     element.style.transform = `translateY(${TILT_HOVER_LIFT_PX}px)`;
     return;
@@ -1386,6 +1457,67 @@ function initLightbox() {
   });
 }
 
+function openRoleModal(modal, gameId) {
+  activeRoleModalGameId = gameId;
+  populateRoleModalContent(gameId);
+  document.querySelectorAll("[data-tilt]").forEach((element) => resetTilt(element));
+  document.body.classList.add(MODAL_OPEN_CLASS);
+  modal.classList.add(ACTIVE_CLASS);
+  modal.setAttribute("aria-hidden", "false");
+}
+
+function closeRoleModal(modal) {
+  activeRoleModalGameId = "";
+  document.body.classList.remove(MODAL_OPEN_CLASS);
+  modal.classList.remove(ACTIVE_CLASS);
+  modal.setAttribute("aria-hidden", "true");
+}
+
+function initRoleModal() {
+  const modal = document.getElementById("roleModal");
+  const closeBtn = document.getElementById("roleModalClose");
+  const triggers = document.querySelectorAll(ROLE_MODAL_TRIGGER_SELECTOR);
+
+  if (!modal || !closeBtn || !triggers.length) {
+    return;
+  }
+
+  syncRoleTriggerHints();
+
+  triggers.forEach((trigger) => {
+    const gameId = trigger.getAttribute("data-game-modal") || "";
+    if (!gameId) {
+      return;
+    }
+
+    trigger.addEventListener("click", (event) => {
+      event.stopPropagation();
+      openRoleModal(modal, gameId);
+    });
+
+    trigger.addEventListener("keydown", (event) => {
+      if (event.key === ENTER_KEY || event.key === SPACE_KEY) {
+        event.preventDefault();
+        openRoleModal(modal, gameId);
+      }
+    });
+  });
+
+  closeBtn.addEventListener("click", () => closeRoleModal(modal));
+
+  modal.addEventListener("click", (event) => {
+    if (event.target === modal) {
+      closeRoleModal(modal);
+    }
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === ESCAPE_KEY && modal.classList.contains(ACTIVE_CLASS)) {
+      closeRoleModal(modal);
+    }
+  });
+}
+
 function initApp() {
   initLanguageSwitcher();
   initNavigation();
@@ -1401,6 +1533,7 @@ function initApp() {
   initGallerySwitchers();
   initCertificateSwitchers();
   initLightbox();
+  initRoleModal();
 }
 
 document.addEventListener("DOMContentLoaded", initApp);
